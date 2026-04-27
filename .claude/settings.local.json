@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"https://generativelanguage.googleapis.com/v1beta/models?key=YOUR_GEMINI_API_KEY\")",
+      "Bash(export PATH=\"$HOME/.deno/bin:$PATH\")",
+      "Bash(deno deploy *)",
+      "Bash(deno run *)",
+      "Bash(curl -s http://localhost:8000)",
+      "Bash(curl -sL https://ngrok-agent.s3.amazonaws.com/ngrok-advanced-1.0.0-darwin-arm64.zip -o ~/ngrok/ngrok.zip)",
+      "Bash(curl -sL https://ngrok-agent.s3.amazonaws.com/ngrok-stable-darwin-arm64.zip -o ~/ngrok/ngrok.zip)",
+      "Read(//Users/sam/ngrok/**)",
+      "Bash(curl -sL \"https://bin.equinox.io/c/bNyj1zZVcBE/ngrok-stable-darwin-arm64.zip\" -A \"curl\" -o ~/ngrok/ngrok2.zip)",
+      "Bash(brew install *)",
+      "Bash(cloudflared tunnel *)",
+      "Bash(nohup lt *)",
+      "WebFetch(domain:www.youtube.com)",
+      "Bash(curl -s -X POST https://api.anthropic.com/v1/messages -H 'Content-Type: application/json' -H 'x-api-key: YOUR_API_KEY' -H 'anthropic-version: 2023-06-01' -d '{\"model\":\"claude-sonnet-4-20250514\",\"max_tokens\":100,\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}]}')"
+    ]
+  }
+}

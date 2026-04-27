@@ -1,0 +1,9 @@
+{
+  "tasks": {
+    "start": "deno serve --allow-net --allow-env telegram-bot.ts"
+  },
+  "deploy": {
+    "org": "personal",
+    "entrypoint": "telegram-bot.ts"
+  }
+}

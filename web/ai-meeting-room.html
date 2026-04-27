@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 智慧會議室</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #6366F1;
+      --secondary: #8B5CF6;
+      --accent: #10B981;
+      --bg-dark: #0F172A;
+      --bg-card: #1E293B;
+      --text-light: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+    * { font-family: 'Noto Sans TC', 'Inter', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-card); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    .glass { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(12px); }
+    .glow { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .slide-up { animation: slideUp 0.3s ease-out; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .task-item { transition: all 0.2s; }
+    .task-item:hover { transform: translateX(4px); }
+    .chat-bubble { max-width: 85%; }
+  </style>
+</head>
+<body class="bg-[#0F172A] text-[#F8FAFC] min-h-screen">
+  <!-- Top Navigation -->
+  <nav class="glass fixed top-0 left-0 right-0 z-50 px-6 py-3 flex items-center justify-between border-b border-white/10">
+    <div class="flex items-center gap-4">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6366F1] to-[#8B5CF6] flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-bold text-lg">AI 智慧會議室</h1>
+        <p class="text-xs text-[#94A3B8]">產品策略會議 #季度審查</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#10B981]/20 text-[#10B981] text-sm">
+        <span class="w-2 h-2 rounded-full bg-[#10B981] pulse"></span>
+        會議進行中
+      </div>
+      <div class="flex -space-x-2">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ane" class="w-8 h-8 rounded-full border-2 border-[#0F172A]" />
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Bo" class="w-8 h-8 rounded-full border-2 border-[#0F172A]" />
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ci" class="w-8 h-8 rounded-full border-2 border-[#0F172A]" />
+        <div class="w-8 h-8 rounded-full bg-[#6366F1] border-2 border-[#0F172A] flex items-center justify-center text-xs font-bold">+5</div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="flex pt-16 h-screen">
+    <!-- Left Panel - Participants -->
+    <aside class="w-64 glass border-r border-white/10 p-4 overflow-y-auto">
+      <h3 class="text-sm font-semibold text-[#94A3B8] uppercase tracking-wider mb-4">參與者</h3>
+      <div class="space-y-3">
+        <div class="flex items-center gap-3 p-2 rounded-lg bg-[#6366F1]/10 border border-[#6366F1]/30">
+          <div class="relative">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Host" class="w-10 h-10 rounded-full" />
+            <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-[#10B981] rounded-full border-2 border-[#0F172A]"></span>
+          </div>
+          <div class="flex-1">
+            <p class="font-medium text-sm">王大明</p>
+            <p class="text-xs text-[#94A3B8]">主持人</p>
+          </div>
+          <svg class="w-4 h-4 text-[#10B981]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+        </div>
+        <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sue" class="w-10 h-10 rounded-full" />
+          <div class="flex-1">
+            <p class="font-medium text-sm">李小美</p>
+            <p class="text-xs text-[#94A3B8]">產品經理</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Dev" class="w-10 h-10 rounded-full" />
+          <div class="flex-1">
+            <p class="font-medium text-sm">張工程</p>
+            <p class="text-xs text-[#94A3B8]">開發主管</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mar" class="w-10 h-10 rounded-full" />
+          <div class="flex-1">
+            <p class="font-medium text-sm">陳市場</p>
+            <p class="text-xs text-[#94A3B8]">市場總監</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 p-3 rounded-xl bg-gradient-to-br from-[#6366F1]/20 to-[#8B5CF6]/20 border border-[#6366F1]/30">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-[#6366F1] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <span class="font-semibold text-sm">AI 助理</span>
+        </div>
+        <p class="text-xs text-[#94A3B8]">即時監控會議發言，主動提醒待辦事項</p>
+        <div class="mt-2 flex gap-1">
+          <span class="px-2 py-0.5 bg-[#10B981]/20 text-[#10B981] rounded text-xs">監聽中</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col">
+      <!-- Meeting Area -->
+      <div class="flex-1 p-6">
+        <div class="grid grid-cols-3 gap-6 h-full">
+          <!-- Current Topic -->
+          <div class="col-span-2 bg-[#1E293B] rounded-2xl p-6 border border-white/10">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-bold text-xl">當前議題</h2>
+              <span class="px-3 py-1 bg-[#6366F1]/20 text-[#6366F1] rounded-full text-sm">Q2 產品策略</span>
+            </div>
+            <div class="bg-[#0F172A] rounded-xl p-4 mb-4">
+              <h3 class="font-semibold text-lg mb-2">第三季產品路線圖審查</h3>
+              <p class="text-[#94A3B8] text-sm leading-relaxed">
+                討論重點：<br>
+                • 新功能上線時程檢視<br>
+                • 技術架構升級規劃<br>
+                • 市場推廣策略調整<br>
+                • 資源分配與優先級排序
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="startScreenShare()" class="flex items-center gap-2 px-4 py-2 bg-[#6366F1] hover:bg-[#5558E3] rounded-lg transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                共享螢幕
+              </button>
+              <button onclick="toggleRecording()" id="recordBtn" class="flex items-center gap-2 px-4 py-2 bg-red-500/20 hover:bg-red-500/30 text-red-400 rounded-lg transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg>
+                開始錄製
+              </button>
+              <button onclick="endMeeting()" class="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M5 3a2 2 0 00-2 2v1c0 8.284 6.716 15 15 15h1a2 2 0 002-2v-3.28a1 1 0 00-.684-.948l-4.493-1.498a1 1 0 00-1.21.502l-1.13 2.257a11.042 11.042 0 01-5.516-5.517l2.257-1.128a1 1 0 00.502-1.21L9.228 3.683A1 1 0 008.279 3H5z"/></svg>
+                結束會議
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Notes -->
+          <div class="bg-[#1E293B] rounded-2xl p-6 border border-white/10 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-bold text-lg">即時備註</h2>
+              <button onclick="addTimestamp()" class="text-xs px-2 py-1 bg-[#8B5CF6]/20 text-[#8B5CF6] rounded hover:bg-[#8B5CF6]/30 transition">
+                + 時間戳
+              </button>
+            </div>
+            <div id="liveNotes" class="flex-1 bg-[#0F172A] rounded-xl p-4 overflow-y-auto text-sm" contenteditable="true">
+              <p class="text-[#94A3B8]">[14:00] 會議開始，王大明主持人致辭</p>
+              <p class="text-[#94A3B8]">[14:05] 討論 Q2 產品進度</p>
+              <p class="text-white">[14:12] 決定：Q3 主打 AI 功能整合</p>
+              <p class="text-[#94A3B8]">[14:15] 待討論：市場推廣策略</p>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button onclick="formatText('bold')" class="p-2 hover:bg-white/10 rounded transition" title="粗體"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.09 0 3.71-1.7 3.71-3.79 0-1.52-.86-2.82-2.15-3.42zM10 6.5h3c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-3v-3zm3.5 9H10v-3h3.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z"/></svg></button>
+              <button onclick="formatText('list')" class="p-2 hover:bg-white/10 rounded transition" title="列表"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Tabs -->
+      <div class="border-t border-white/10 bg-[#1E293B]">
+        <div class="flex">
+          <button onclick="switchTab('tasks')" id="tab-tasks" class="tab-btn active flex-1 px-6 py-4 text-sm font-medium border-b-2 border-[#6366F1] text-[#6366F1]">
+            <span class="flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              AI 任務管理
+            </span>
+          </button>
+          <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn flex-1 px-6 py-4 text-sm font-medium border-b-2 border-transparent text-[#94A3B8] hover:text-white transition">
+            <span class="flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              AI 會議紀要
+            </span>
+          </button>
+          <button onclick="switchTab('assistant')" id="tab-assistant" class="tab-btn flex-1 px-6 py-4 text-sm font-medium border-b-2 border-transparent text-[#94A3B8] hover:text-white transition">
+            <span class="flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+              AI 智能助理
+            </span>
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="p-6 bg-[#0F172A]">
+          <!-- Tasks Panel -->
+          <div id="panel-tasks" class="tab-panel">
+            <div class="flex gap-4 mb-4">
+              <div class="flex-1 relative">
+                <input type="text" id="taskSearch" placeholder="搜尋任務..." class="w-full bg-[#1E293B] border border-white/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-[#6366F1]" oninput="filterTasks()">
+                <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              </div>
+              <select id="taskFilter" class="bg-[#1E293B] border border-white/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-[#6366F1]" onchange="filterTasks()">
+                <option value="all">全部</option>
+                <option value="pending">待處理</option>
+                <option value="in-progress">進行中</option>
+                <option value="completed">已完成</option>
+              </select>
+            </div>
+            <div id="taskList" class="space-y-2 max-h-48 overflow-y-auto">
+              <!-- Tasks will be rendered here -->
+            </div>
+            <button onclick="showAddTaskModal()" class="mt-4 w-full py-2 border-2 border-dashed border-[#6366F1]/50 text-[#6366F1] rounded-lg hover:bg-[#6366F1]/10 transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              新增任務
+            </button>
+          </div>
+
+          <!-- Summary Panel -->
+          <div id="panel-summary" class="tab-panel hidden">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-semibold">會議紀錄</h3>
+              <div class="flex gap-2">
+                <button onclick="generateSummary()" class="px-4 py-2 bg-[#6366F1] hover:bg-[#5558E3] rounded-lg text-sm transition flex items-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  AI 生成摘要
+                </button>
+                <button onclick="copySummary()" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm transition">複製</button>
+                <button onclick="downloadSummary()" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm transition">下載</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-[#1E293B] rounded-xl p-4">
+                <h4 class="font-medium text-sm mb-2 flex items-center gap-2">
+                  <svg class="w-4 h-4 text-[#6366F1]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  重點摘要
+                </h4>
+                <div id="summary-highlights" class="text-sm text-[#94A3B8] space-y-2">
+                  <p>• Q3 產品主打 AI 功能整合</p>
+                  <p>• 技術架構需於 6 月前完成升級</p>
+                  <p>• 市場部門需準備新功能推廣素材</p>
+                </div>
+              </div>
+              <div class="bg-[#1E293B] rounded-xl p-4">
+                <h4 class="font-medium text-sm mb-2 flex items-center gap-2">
+                  <svg class="w-4 h-4 text-[#10B981]" fill="currentColor" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                  行動項目
+                </h4>
+                <div id="summary-actions" class="text-sm text-[#94A3B8] space-y-2">
+                  <p>□ 產品團隊：三天內提交功能規格文件</p>
+                  <p>□ 開發團隊：一週內完成技術評估</p>
+                  <p>□ 市場團隊：兩週內提出推廣計畫</p>
+                </div>
+              </div>
+              <div class="col-span-2 bg-[#1E293B] rounded-xl p-4">
+                <h4 class="font-medium text-sm mb-2 flex items-center gap-2">
+                  <svg class="w-4 h-4 text-[#8B5CF6]" fill="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  決策記錄
+                </h4>
+                <div id="summary-decisions" class="text-sm text-[#94A3B8]">
+                  <p>✓ 決定 Q3 優先開發 AI 對話功能</p>
+                  <p>✓ 技術架構採用微服務方案</p>
+                  <p>✓ 市場預算增加 20% 用於 AI 功能推廣</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Assistant Panel -->
+          <div id="panel-assistant" class="tab-panel hidden">
+            <div class="grid grid-cols-3 gap-4">
+              <!-- Document Upload -->
+              <div class="bg-[#1E293B] rounded-xl p-4">
+                <h4 class="font-medium text-sm mb-3">文件知識庫</h4>
+                <div id="documentList" class="space-y-2 mb-3 max-h-32 overflow-y-auto">
+                  <div class="flex items-center gap-2 p-2 bg-[#0F172A] rounded text-xs">
+                    <svg class="w-4 h-4 text-[#6366F1]" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span class="flex-1 truncate">產品規格書.pdf</span>
+                    <button onclick="removeDoc(0)" class="text-[#94A3B8] hover:text-red-400">×</button>
+                  </div>
+                  <div class="flex items-center gap-2 p-2 bg-[#0F172A] rounded text-xs">
+                    <svg class="w-4 h-4 text-[#8B5CF6]" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span class="flex-1 truncate">會議紀錄_0620.docx</span>
+                    <button onclick="removeDoc(1)" class="text-[#94A3B8] hover:text-red-400">×</button>
+                  </div>
+                </div>
+                <label class="block w-full py-2 border-2 border-dashed border-[#6366F1]/50 text-[#6366F1] rounded-lg hover:bg-[#6366F1]/10 transition text-sm text-center cursor-pointer">
+                  <input type="file" class="hidden" multiple onchange="handleFileUpload(event)">
+                  + 上傳文件
+                </label>
+              </div>
+
+              <!-- Q&A -->
+              <div class="col-span-2 bg-[#1E293B] rounded-xl p-4">
+                <h4 class="font-medium text-sm mb-3">智慧問答</h4>
+                <div id="chatMessages" class="space-y-3 max-h-40 overflow-y-auto mb-3">
+                  <div class="flex gap-2">
+                    <div class="w-6 h-6 rounded bg-[#6366F1] flex items-center justify-center text-xs">AI</div>
+                    <div class="bg-[#0F172A] rounded-lg p-3 text-sm">
+                      <p>您好！我是 AI 助理，可以回答關於會議內容和上傳文件的問題。</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <input type="text" id="qaInput" placeholder="輸入問題..." class="flex-1 bg-[#0F172A] border border-white/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-[#6366F1]" onkeypress="handleQAKeypress(event)">
+                  <button onclick="askQuestion()" class="px-4 py-2 bg-[#6366F1] hover:bg-[#5558E3] rounded-lg text-sm transition">送出</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div id="taskModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-[#1E293B] rounded-2xl p-6 w-full max-w-md border border-white/10">
+      <h3 class="font-bold text-lg mb-4">新增任務</h3>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm text-[#94A3B8] mb-1">任務標題</label>
+          <input type="text" id="taskTitle" class="w-full bg-[#0F172A] border border-white/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-[#6366F1]" placeholder="輸入任務標題">
+        </div>
+        <div>
+          <label class="block text-sm text-[#94A3B8] mb-1">負責人</label>
+          <select id="taskAssignee" class="w-full bg-[#0F172A] border border-white/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-[#6366F1]">
+            <option value="王大明">王大明</option>
+            <option value="李小美">李小美</option>
+            <option value="張工程">張工程</option>
+            <option value="陳市場">陳市場</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm text-[#94A3B8] mb-1">截止日期</label>
+          <input type="date" id="taskDue" class="w-full bg-[#0F172A] border border-white/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-[#6366F1]">
+        </div>
+        <div class="flex gap-2">
+          <button onclick="hideAddTaskModal()" class="flex-1 py-2 bg-white/10 hover:bg-white/20 rounded-lg transition">取消</button>
+          <button onclick="addTask()" class="flex-1 py-2 bg-[#6366F1] hover:bg-[#5558E3] rounded-lg transition">新增</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let tasks = [
+      { id: 1, title: '提交 Q3 產品路線圖文件', assignee: '李小美', due: '2026-04-28', status: 'in-progress', category: 'product' },
+      { id: 2, title: '完成技術架構評估報告', assignee: '張工程', due: '2026-05-01', status: 'pending', category: 'tech' },
+      { id: 3, title: '制定市場推廣策略', assignee: '陳市場', due: '2026-05-05', status: 'pending', category: 'marketing' },
+      { id: 4, title: '協調各部門資源分配', assignee: '王大明', due: '2026-04-25', status: 'in-progress', category: 'admin' },
+    ];
+
+    let meetingActive = true;
+    let recording = false;
+
+    // Initialize
+    renderTasks();
+
+    // Tab switching
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'border-[#6366F1]', 'text-[#6366F1]');
+        btn.classList.add('border-transparent', 'text-[#94A3B8]');
+      });
+      document.getElementById(`tab-${tab}`).classList.add('active', 'border-[#6366F1]', 'text-[#6366F1]');
+      document.getElementById(`tab-${tab}`).classList.remove('border-transparent', 'text-[#94A3B8]');
+
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`panel-${tab}`).classList.remove('hidden');
+    }
+
+    // Tasks
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      const filter = document.getElementById('taskFilter').value;
+      const search = document.getElementById('taskSearch').value.toLowerCase();
+
+      const filtered = tasks.filter(t => {
+        const matchFilter = filter === 'all' || t.status === filter;
+        const matchSearch = t.title.toLowerCase().includes(search) || t.assignee.includes(search);
+        return matchFilter && matchSearch;
+      });
+
+      const categoryColors = {
+        product: 'bg-[#6366F1]/20 text-[#6366F1]',
+        tech: 'bg-[#10B981]/20 text-[#10B981]',
+        marketing: 'bg-[#F59E0B]/20 text-[#F59E0B]',
+        admin: 'bg-[#8B5CF6]/20 text-[#8B5CF6]'
+      };
+
+      const statusLabels = {
+        pending: '待處理',
+        'in-progress': '進行中',
+        completed: '已完成'
+      };
+
+      list.innerHTML = filtered.map(task => `
+        <div class="task-item flex items-center gap-3 p-3 bg-[#1E293B] rounded-lg slide-up">
+          <button onclick="toggleTaskStatus(${task.id})" class="w-5 h-5 rounded border-2 ${task.status === 'completed' ? 'bg-[#10B981] border-[#10B981]' : 'border-[#94A3B8]'} flex items-center justify-center">
+            ${task.status === 'completed' ? '<svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>' : ''}
+          </button>
+          <div class="flex-1">
+            <p class="text-sm ${task.status === 'completed' ? 'line-through text-[#94A3B8]' : ''}">${task.title}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-xs text-[#94A3B8]">${task.assignee}</span>
+              <span class="text-xs text-[#94A3B8]">•</span>
+              <span class="text-xs text-[#94A3B8]">${task.due}</span>
+              <span class="text-xs px-2 py-0.5 rounded ${categoryColors[task.category]}">${statusLabels[task.status]}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterTasks() {
+      renderTasks();
+    }
+
+    function toggleTaskStatus(id) {
+      const task = tasks.find(t => t.id === id);
+      if (task) {
+        const statusOrder = ['pending', 'in-progress', 'completed'];
+        const idx = statusOrder.indexOf(task.status);
+        task.status = statusOrder[(idx + 1) % 3];
+        renderTasks();
+      }
+    }
+
+    function showAddTaskModal() {
+      document.getElementById('taskModal').classList.remove('hidden');
+      document.getElementById('taskModal').classList.add('flex');
+    }
+
+    function hideAddTaskModal() {
+      document.getElementById('taskModal').classList.add('hidden');
+      document.getElementById('taskModal').classList.remove('flex');
+      document.getElementById('taskTitle').value = '';
+      document.getElementById('taskDue').value = '';
+    }
+
+    function addTask() {
+      const title = document.getElementById('taskTitle').value.trim();
+      const assignee = document.getElementById('taskAssignee').value;
+      const due = document.getElementById('taskDue').value;
+
+      if (!title) return alert('請輸入任務標題');
+
+      // AI auto-categorize based on keywords
+      let category = 'admin';
+      if (title.includes('技術') || title.includes('開發') || title.includes('系統')) category = 'tech';
+      else if (title.includes('市場') || title.includes('推廣') || title.includes('客戶')) category = 'marketing';
+      else if (title.includes('產品') || title.includes('功能') || title.includes('規格')) category = 'product';
+
+      tasks.push({
+        id: Date.now(),
+        title,
+        assignee,
+        due: due || new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        status: 'pending',
+        category
+      });
+
+      hideAddTaskModal();
+      renderTasks();
+
+      // AI notification
+      addChatMessage('AI', `已新增任務「${title}」，系統自動分類為：${category === 'tech' ? '技術' : category === 'marketing' ? '行銷' : category === 'product' ? '產品' : '行政'}`);
+    }
+
+    // Summary
+    function generateSummary() {
+      addChatMessage('AI', '正在分析會議內容，生成摘要...');
+      setTimeout(() => {
+        document.getElementById('summary-highlights').innerHTML = `
+          <p>• Q3 優先發展 AI 對話功能</p>
+          <p>• 技術架構需於 6 月中前完成微服務改造</p>
+          <p>• 市場部門需在 7 月前完成新功能推廣計畫</p>
+          <p>• 產品與開發每週同步進度</p>
+        `;
+        document.getElementById('summary-actions').innerHTML = `
+          <p>□ 產品團隊：4/28 前提交功能規格</p>
+          <p>□ 開發團隊：5/1 前完成技術評估</p>
+          <p>□ 市場團隊：5/5 前提出推廣預算</p>
+          <p>□ 全體：每週五下午同步會議</p>
+        `;
+        document.getElementById('summary-decisions').innerHTML = `
+          <p>✓ Q3 主打 AI 對話功能</p>
+          <p>✓ 採用微服務技術架構</p>
+          <p>✓ 市場預算增加 20%</p>
+          <p>✓ 新功能上線時間：8 月中</p>
+        `;
+        addChatMessage('AI', '摘要已生成！可一鍵複製或下載。');
+      }, 1500);
+    }
+
+    function copySummary() {
+      const text = `
+=== 會議紀錄 ===
+時間：2026年4月24日
+
+【重點摘要】
+${document.getElementById('summary-highlights').innerText}
+
+【行動項目】
+${document.getElementById('summary-actions').innerText}
+
+【決策記錄】
+${document.getElementById('summary-decisions').innerText}
+      `.trim();
+      navigator.clipboard.writeText(text);
+      addChatMessage('AI', '已複製到剪貼簿！');
+    }
+
+    function downloadSummary() {
+      const text = `
+=== 會議紀錄 ===
+時間：2026年4月24日
+
+【重點摘要】
+${document.getElementById('summary-highlights').innerText}
+
+【行動項目】
+${document.getElementById('summary-actions').innerText}
+
+【決策記錄】
+${document.getElementById('summary-decisions').innerText}
+      `.trim();
+      const blob = new Blob([text], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '會議紀錄_20260424.md';
+      a.click();
+    }
+
+    // Assistant
+    function addChatMessage(sender, text) {
+      const chat = document.getElementById('chatMessages');
+      chat.innerHTML += `
+        <div class="flex gap-2">
+          <div class="w-6 h-6 rounded bg-[#6366F1] flex items-center justify-center text-xs">${sender}</div>
+          <div class="bg-[#0F172A] rounded-lg p-3 text-sm">
+            <p>${text}</p>
+          </div>
+        </div>
+      `;
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function askQuestion() {
+      const input = document.getElementById('qaInput');
+      const question = input.value.trim();
+      if (!question) return;
+
+      addChatMessage('user', question);
+      input.value = '';
+
+      // Simulated AI response
+      setTimeout(() => {
+        const responses = [
+          '根據產品規格書，Q3 的主要目標是提升用戶轉化率。AI 功能將作為差異化重點。',
+          '根據之前的會議紀錄，技術團隊評估微服務架構可以提升系統穩定性。',
+          '建議優先處理「提交 Q3 產品路線圖文件」這項任務，它已排定於 4/28 截止。',
+          '已找到相關文件：產品規格書.pdf 中有關於 AI 功能的詳細說明。'
+        ];
+        const response = responses[Math.floor(Math.random() * responses.length)];
+        addChatMessage('AI', response);
+      }, 1000);
+    }
+
+    function handleQAKeypress(e) {
+      if (e.key === 'Enter') askQuestion();
+    }
+
+    function handleFileUpload(e) {
+      const files = e.target.files;
+      const list = document.getElementById('documentList');
+      for (const file of files) {
+        list.innerHTML += `
+          <div class="flex items-center gap-2 p-2 bg-[#0F172A] rounded text-xs">
+            <svg class="w-4 h-4 text-[#6366F1]" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="flex-1 truncate">${file.name}</span>
+            <button onclick="this.parentElement.remove()" class="text-[#94A3B8] hover:text-red-400">×</button>
+          </div>
+        `;
+      }
+      addChatMessage('AI', `已上傳 ${files.length} 個文件到知識庫`);
+    }
+
+    function removeDoc(idx) {
+      document.querySelectorAll('#documentList > div')[idx]?.remove();
+    }
+
+    // Meeting controls
+    function startScreenShare() {
+      addChatMessage('AI', '已開始螢幕共享');
+    }
+
+    function toggleRecording() {
+      recording = !recording;
+      const btn = document.getElementById('recordBtn');
+      if (recording) {
+        btn.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> 停止錄製';
+        btn.classList.remove('bg-red-500/20', 'text-red-400');
+        btn.classList.add('bg-red-500', 'text-white');
+        addChatMessage('AI', '錄製已開始');
+      } else {
+        btn.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg> 開始錄製';
+        btn.classList.add('bg-red-500/20', 'text-red-400');
+        btn.classList.remove('bg-red-500', 'text-white');
+        addChatMessage('AI', '錄製已停止，檔案已保存');
+      }
+    }
+
+    function endMeeting() {
+      if (confirm('確定要結束會議嗎？')) {
+        meetingActive = false;
+        document.querySelector('.text-[#10B981]').parentElement.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#94A3B8]"></span> 會議已結束';
+        addChatMessage('AI', '會議已結束。感謝大家的參與！');
+        generateSummary();
+      }
+    }
+
+    // Notes
+    function addTimestamp() {
+      const now = new Date();
+      const time = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+      const notes = document.getElementById('liveNotes');
+      notes.innerHTML += `<p class="text-[#94A3B8]">[${time}] </p>`;
+      notes.focus();
+    }
+
+    function formatText(type) {
+      document.execCommand(type);
+    }
+  </script>
+</body>
+</html>
